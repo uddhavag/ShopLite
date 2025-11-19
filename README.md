@@ -1,54 +1,135 @@
-#  React + Vite Starter Template
+#  Shop Lite – Modern E-Commerce UI (React + Vite)
 
-A modern, minimal, and lightning-fast React setup powered by **Vite**.
-Includes Hot Module Replacement (HMR), clean project structure, and optional ESLint configuration for better code quality.
+A clean, minimalistic, fully responsive **React Storefront** built using **React + Vite**, featuring product listings, category filters, a cart system, and a complete checkout flow.
+The UI is completely custom—rounded elements, modern layouts, smooth hover states, consistent spacing, and mobile-first design.
+
+---
+
+##  Features
+
+###  Shopping Experience
+
+* Browse products fetched dynamically.
+* Filter by category.
+* Full-text search across product titles.
+* Beautiful responsive **product card grid** (4-column desktop, 1-column mobile).
+* Entire product card is clickable (no ugly link underline).
+* Long titles are automatically truncated with ellipsis (…) for clean UI.
+
+###  Cart System
+
+* Add/remove items with Redux-powered cart state.
+* Quantity selector with:
+
+  * **Plus (+)** button
+  * **Minus (–)** button
+  * **Auto-switch to trash icon** when quantity = 1
+* Live subtotal & total calculation.
+* Modern **rounded pill-style quantity control** (inspired by Nike/Apple carts).
+* Fully responsive styling.
+
+### Checkout Flow
+
+* Shipping form with validation.
+* Real-time error handling.
+* Summary card with live quantity controls.
+* Successfully placing an order clears the cart.
+* Clean success screen with SVG tick animation (not emojis).
+
+###  UI / UX Design
+
+* Global design consistency:
+
+  * Rounded buttons
+  * Rounded search bar
+  * Smooth shadows
+  * Clean spacing & alignment
+* Fully responsive:
+
+  * Product grid collapses gracefully
+  * Navbar adjusts layout
+  * Checkout and cart use adaptive grids
+* No visual noise, minimalistic modern look.
 
 ---
 
 ##  Tech Stack
 
-* **React 18** – UI library
-* **Vite** – Next-gen build tool with instant dev server
-* **ESLint** – Optional linting rules for clean code
-* **Babel / SWC (optional)** – For Fast Refresh depending on plugin choice
+| Technology        | Purpose                                 |
+| ----------------- | --------------------------------------- |
+| **React**         | UI components & state                   |
+| **Vite**          | Dev server & bundler                    |
+| **Redux Toolkit** | Global cart & product state             |
+| **React Router**  | Navigation                              |
+| **FakeStore API** | Product data                            |
+| **CSS (custom)**  | Fully custom theme (no frameworks)      |
+| **React Icons**   | Icons (cart, plus, minus, delete, star) |
 
 ---
 
-## ⚡ Features
+## 📁 Folder Structure
 
-*  **Fast Refresh** out of the box
-*  **Ultra-fast builds & dev server**
-*  **Minimal setup** — start coding instantly
-*  Clean project structure
-* 🛠️ Compatible with:
+```
+src/
+│── components/
+│   ├── Navbar.jsx
+│   ├── ProductCard.jsx
+│   ├── QuantitySelector.jsx
+│   ├── Loader.jsx
+│
+│── pages/
+│   ├── Home.jsx
+│   ├── Cart.jsx
+│   ├── Checkout.jsx
+│   ├── OrderSuccess.jsx
+│
+│── store/
+│   ├── cartSlice.js
+│   ├── productSlice.js
+│   ├── store.js
+│
+│── utils/
+│   ├── formatPrice.js
+│
+│── App.css      ← global UI theme
+│── ProductCard.css
+│── Navbar.css
+│── main.jsx
+│── App.jsx
+```
 
-  * `@vitejs/plugin-react` (Babel)
-  * `@vitejs/plugin-react-swc` (SWC)
+Everything is modular, clean, and easy to extend.
 
 ---
 
+##  Installation
 
-## 🛠️ Installation & Setup
+Clone the repository:
 
-### 1. Install dependencies
+```bash
+git clone https://github.com/uddhavag/ShopLite.git
+cd ShopLite
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Start development server
+Start development server:
 
 ```bash
 npm run dev
 ```
 
-### 3. Create production build
+Build for production:
 
 ```bash
 npm run build
 ```
 
-### 4. Preview production build (optional)
+Preview production build:
 
 ```bash
 npm run preview
@@ -56,32 +137,46 @@ npm run preview
 
 ---
 
-## 🧩 Available Plugins
+##  API Used
 
-### **1. `@vitejs/plugin-react` (default)**
+This project uses the **FakeStore API** for sample products:
 
-Uses **Babel** (or **oxc** with Rolldown) for Fast Refresh.
-Suitable for most React projects.
+```
+https://fakestoreapi.com/products
+```
 
-### **2. `@vitejs/plugin-react-swc`**
-
-Uses **SWC** for extremely fast refresh and build performance.
-Recommended for large applications.
+You can replace this with a real e-commerce backend anytime.
 
 ---
 
+##  Responsive Design
 
-##  Ready to Build
+This project is optimized for:
 
-This template is ideal if you want:
+* Desktop (1440px)
+* Laptop (1024px)
+* Tablet (768px)
+* Mobile (480px)
 
-* A fast React environment with minimal overhead
-* Easy customization
-* Support for modern tooling
-* A clean base to scale into a full production app
+Product grid automatically changes from:
+
+```
+4 → 3 → 2 → 1 columns
+```
+
+depending on screen size.
 
 ---
 
-## License
+##  Future Improvements 
 
-This project is licensed under the **MIT License** — feel free to use it for personal or commercial projects.
+You can mention these on GitHub as roadmap ideas:
+
+* Add authentication (login/signup)
+* Add wishlist / favourites
+* Add Stripe payment integration
+* Add pagination or infinite scroll
+* Add dark mode
+* Add backend (Node/Express)
+
+---
