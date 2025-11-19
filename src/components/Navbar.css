@@ -1,0 +1,127 @@
+.navbar {
+  width: 100%;
+  background-color: #111827;
+  padding: 0.8rem 1rem;
+  color: #f9fafb;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+}
+
+/* Align with .app-container (1400px) */
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Logo */
+.nav-logo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f9fafb;
+  letter-spacing: 0.03em;
+  text-decoration: none !important;
+}
+
+/* Remove underline from all states */
+.nav-link,
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:active,
+.nav-link:visited,
+.nav-cart,
+.nav-cart:hover,
+.nav-cart:focus,
+.nav-cart:active,
+.nav-cart:visited {
+  text-decoration: none !important;
+}
+
+/* Right side links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Base link style – pill buttons */
+.nav-link,
+.nav-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f9fafb;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+/* Hover states consistent with app buttons */
+.nav-link:hover,
+.nav-cart:hover {
+  background-color: rgba(249, 250, 251, 0.08);
+  border-color: rgba(249, 250, 251, 0.18);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Cart icon button */
+.nav-cart {
+  position: relative;
+  padding: 0.45rem 0.8rem;
+}
+
+/* Cart badge */
+.nav-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #f97363;
+  color: #ffffff;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .nav-link,
+  .nav-cart {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo {
+    font-size: 1.05rem;
+  }
+
+  .nav-links {
+    gap: 0.4rem;
+  }
+}
